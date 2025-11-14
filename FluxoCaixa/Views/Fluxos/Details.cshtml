@@ -1,0 +1,40 @@
+﻿@model FluxoCaixa.Models.Fluxo
+
+@{
+	ViewData["Title"] = "Detalhes do Fluxo";
+}
+
+<div class="container mt-4">
+
+	<!-- Título -->
+	<div class="text-center mb-4">
+		<h1 class="fw-bold text-primary">🔍 Detalhes do Fluxo</h1>
+		<p class="text-secondary">Visualize as informações do fluxo financeiro cadastrado no sistema.</p>
+	</div>
+
+	<!-- Card com informações -->
+	<div class="card shadow-sm border-0 p-4 mb-4" style="border-radius: 12px; max-width: 600px; margin:auto; background: #f8f9fa;">
+
+		<dl class="row mb-3">
+			<dt class="col-sm-4 fw-semibold">Data da Movimentação:</dt>
+			<dd class="col-sm-8">@Html.DisplayFor(m => m.DataMovimentacao)</dd>
+
+			<dt class="col-sm-4 fw-semibold">Conta Financeira:</dt>
+			<dd class="col-sm-8">@Html.DisplayFor(m => m.ContaFinanceira.Nome)</dd>
+
+			<dt class="col-sm-4 fw-semibold">Conta:</dt>
+			<dd class="col-sm-8">@Html.DisplayFor(m => m.Conta.Nome)</dd>
+
+			<dt class="col-sm-4 fw-semibold">Usuário:</dt>
+			<dd class="col-sm-8">@Html.DisplayFor(m => m.Usuario.UserName)</dd>
+		</dl>
+
+		<!-- Botões -->
+		<div class="d-flex justify-content-between mt-4">
+			<a asp-action="Index" class="btn btn-secondary px-4">Voltar</a>
+			<a asp-action="Edit" asp-route-id="@Model.FluxoId" class="btn btn-primary px-4">Editar</a>
+		</div>
+
+	</div>
+
+</div>

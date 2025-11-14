@@ -1,0 +1,49 @@
+﻿@model FluxoCaixa.Models.ContaFinanceira
+
+@{
+	ViewData["Title"] = "Detalhes da Conta Financeira";
+}
+
+<div class="container mt-4">
+
+	<!-- Título estilizado -->
+	<div class="text-center mb-4">
+		<h1 class="fw-bold text-primary" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.2);">
+			🔍 Detalhes da Conta Financeira
+		</h1>
+		<p class="text-secondary">
+			Visualize as informações completas da conta financeira cadastrada no sistema.
+		</p>
+	</div>
+
+	<!-- Card com detalhes -->
+	<div class="card shadow-lg border-0 p-4 mb-4" style="border-radius: 12px; max-width: 600px; margin: auto; background: #f8f9fa;">
+
+		<dl class="row mb-3">
+			<dt class="col-sm-4 fw-semibold">Nome da Conta:</dt>
+			<dd class="col-sm-8">@Html.DisplayFor(model => model.Nome)</dd>
+
+			<dt class="col-sm-4 fw-semibold">Saldo:</dt>
+			<dd class="col-sm-8">
+				R$ @Model.Saldo.ToString("N2")
+				@if (Model.Saldo >= 0)
+				{
+					<span class="badge bg-success ms-2">Positivo</span>
+				}
+				else
+				{
+					<span class="badge bg-danger ms-2">Negativo</span>
+				}
+			</dd>
+		</dl>
+
+		<!-- Botões de ação -->
+		<div class="d-flex justify-content-between mt-4">
+			<a asp-action="Index" class="btn btn-secondary shadow-sm px-4 py-2">Voltar</a>
+			<a asp-action="Edit" asp-route-id="@Model.ContaFinanceiraId" class="btn btn-primary shadow-sm px-4 py-2">Editar</a>
+			<a asp-action="Delete" asp-route-id="@Model.ContaFinanceiraId" class="btn btn-danger shadow-sm px-4 py-2">Excluir</a>
+		</div>
+
+	</div>
+
+</div>

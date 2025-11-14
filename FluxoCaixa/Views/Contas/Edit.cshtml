@@ -1,0 +1,75 @@
+﻿@model FluxoCaixa.Models.Conta
+
+@{
+	ViewData["Title"] = "Editar Conta";
+}
+
+<div class="container mt-4">
+
+	<!-- Título estilizado -->
+	<div class="text-center mb-4">
+		<h1 class="fw-bold text-warning" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.2);">
+			✏️ Editar Conta
+		</h1>
+		<p class="text-secondary">
+			Atualize as informações da conta cadastrada no sistema.
+		</p>
+	</div>
+
+	<!-- Card do formulário -->
+	<div class="card shadow-lg border-0 p-4"
+		 style="border-radius: 12px; max-width: 650px; margin: auto; background: #f8f9fa;">
+
+		<form asp-action="Edit">
+
+			<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+			<input type="hidden" asp-for="ContaId" />
+
+			<!-- Nome -->
+			<div class="mb-3">
+				<label asp-for="Nome" class="form-label fw-semibold">Nome da Conta</label>
+				<input asp-for="Nome" class="form-control shadow-sm" />
+				<span asp-validation-for="Nome" class="text-danger"></span>
+			</div>
+
+			<!-- Valor -->
+			<div class="mb-3">
+				<label asp-for="Valor" class="form-label fw-semibold">Valor</label>
+				<input asp-for="Valor" class="form-control shadow-sm" placeholder="R$ 0,00" />
+				<span asp-validation-for="Valor" class="text-danger"></span>
+			</div>
+
+			<!-- Data Vencimento -->
+			<div class="mb-3">
+				<label asp-for="DataVencimento" class="form-label fw-semibold">Data de Vencimento</label>
+				<input asp-for="DataVencimento" class="form-control shadow-sm" type="date" />
+				<span asp-validation-for="DataVencimento" class="text-danger"></span>
+			</div>
+
+			<!-- Tipo Conta -->
+			<div class="mb-3">
+				<label asp-for="TipoContaId" class="form-label fw-semibold">Tipo de Conta</label>
+				<select asp-for="TipoContaId"
+						class="form-select shadow-sm"
+						asp-items="ViewBag.TipoContaId"></select>
+				<span asp-validation-for="TipoContaId" class="text-danger"></span>
+			</div>
+
+			<!-- Botões -->
+			<div class="d-flex justify-content-between mt-4">
+				<a asp-action="Index" class="btn btn-secondary shadow-sm px-4">Voltar</a>
+				<button type="submit" class="btn btn-warning shadow-sm px-4">Salvar</button>
+			</div>
+
+		</form>
+
+	</div>
+
+</div>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}

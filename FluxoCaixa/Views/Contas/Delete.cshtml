@@ -1,0 +1,58 @@
+﻿@model FluxoCaixa.Models.Conta
+
+@{
+	ViewData["Title"] = "Excluir Conta";
+}
+
+<div class="container mt-5" style="max-width: 700px;">
+
+	<div class="text-center mb-4">
+		<h1 class="fw-bold text-danger" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.3);">
+			🗑️ Excluir Conta
+		</h1>
+		<p class="text-secondary">
+			Tem certeza que deseja excluir esta conta?
+			Esta ação <strong>não poderá ser desfeita</strong>.
+		</p>
+	</div>
+
+	<div class="card shadow-lg border-0 p-4" style="border-radius: 14px; background: #fdfdfd;">
+
+		<h5 class="fw-bold text-primary mb-3">Informações da Conta</h5>
+
+		<table class="table table-bordered shadow-sm">
+			<tbody>
+				<tr>
+					<th>@Html.DisplayNameFor(model => model.Nome)</th>
+					<td>@Html.DisplayFor(model => model.Nome)</td>
+				</tr>
+				<tr>
+					<th>@Html.DisplayNameFor(model => model.Valor)</th>
+					<td>R$ @Html.DisplayFor(model => model.Valor)</td>
+				</tr>
+				<tr>
+					<th>@Html.DisplayNameFor(model => model.DataVencimento)</th>
+					<td>@Html.DisplayFor(model => model.DataVencimento)</td>
+				</tr>
+				<tr>
+					<th>@Html.DisplayNameFor(model => model.Pago)</th>
+					<td>@Html.DisplayFor(model => model.Pago)</td>
+				</tr>
+				<tr>
+					<th>@Html.DisplayNameFor(model => model.TipoConta.Nome)</th>
+					<td>@Html.DisplayFor(model => model.TipoConta.Nome)</td>
+				</tr>
+			</tbody>
+		</table>
+
+		<form asp-action="Delete" class="mt-4">
+			<input type="hidden" asp-for="ContaId" />
+			<div class="d-flex justify-content-between">
+				<a asp-action="Index" class="btn btn-secondary shadow-sm px-4 py-2">Voltar</a>
+				<button type="submit" class="btn btn-danger shadow-sm px-4 py-2">Confirmar Exclusão</button>
+			</div>
+		</form>
+
+	</div>
+
+</div>

@@ -1,0 +1,73 @@
+﻿@model FluxoCaixa.Models.Fluxo
+
+@{
+	ViewData["Title"] = "Editar Fluxo";
+}
+
+<div class="container mt-4">
+
+	<!-- Título estilizado -->
+	<div class="text-center mb-4">
+		<h1 class="fw-bold text-warning" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.2);">
+			✏️ Editar Fluxo
+		</h1>
+		<p class="text-secondary">
+			Atualize as informações da movimentação financeira registrada.
+		</p>
+	</div>
+
+	<!-- Card do formulário -->
+	<div class="card shadow-lg border-0 p-4"
+		 style="border-radius: 12px; max-width: 650px; margin: auto; background: #f8f9fa;">
+
+		<form asp-action="Edit">
+
+			<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+			<input type="hidden" asp-for="FluxoId" />
+
+			<!-- Data da Movimentação -->
+			<div class="mb-3">
+				<label asp-for="DataMovimentacao" class="form-label fw-semibold">Data da Movimentação</label>
+				<input asp-for="DataMovimentacao" type="date" class="form-control shadow-sm" />
+				<span asp-validation-for="DataMovimentacao" class="text-danger"></span>
+			</div>
+
+			<!-- Conta Financeira -->
+			<div class="mb-3">
+				<label asp-for="ContaFinanceiraId" class="form-label fw-semibold">Conta Financeira</label>
+				<select asp-for="ContaFinanceiraId" class="form-select shadow-sm" asp-items="ViewBag.ContaFinanceiraId"></select>
+				<span asp-validation-for="ContaFinanceiraId" class="text-danger"></span>
+			</div>
+
+			<!-- Conta -->
+			<div class="mb-3">
+				<label asp-for="ContaId" class="form-label fw-semibold">Conta</label>
+				<select asp-for="ContaId" class="form-select shadow-sm" asp-items="ViewBag.ContaId"></select>
+				<span asp-validation-for="ContaId" class="text-danger"></span>
+			</div>
+
+			<!-- Usuário -->
+			<div class="mb-3">
+				<label asp-for="UsuarioId" class="form-label fw-semibold">Usuário</label>
+				<select asp-for="UsuarioId" class="form-select shadow-sm" asp-items="ViewBag.UsuarioId"></select>
+				<span asp-validation-for="UsuarioId" class="text-danger"></span>
+			</div>
+
+			<!-- Botões -->
+			<div class="d-flex justify-content-between mt-4">
+				<a asp-action="Index" class="btn btn-secondary shadow-sm px-4">Voltar</a>
+				<button type="submit" class="btn btn-warning shadow-sm px-4">Salvar</button>
+			</div>
+
+		</form>
+
+	</div>
+
+</div>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}

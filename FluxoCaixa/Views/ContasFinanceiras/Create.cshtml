@@ -1,0 +1,54 @@
+﻿@model FluxoCaixa.Models.ContaFinanceira
+
+@{
+	ViewData["Title"] = "Nova Conta Financeira";
+}
+
+<div class="container mt-4">
+
+	<!-- Título estilizado -->
+	<div class="text-center mb-4">
+		<h1 class="fw-bold text-primary" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.2);">
+			💰 Nova Conta Financeira
+		</h1>
+		<p class="text-secondary">
+			Cadastre uma conta financeira para organizar melhor seu fluxo de caixa.
+		</p>
+	</div>
+
+	<!-- Card do formulário -->
+	<div class="card shadow-lg border-0 p-4" style="border-radius: 12px; max-width: 600px; margin: auto; background: #f8f9fa;">
+
+		<form asp-action="Create">
+			<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+			<!-- Campo Nome -->
+			<div class="mb-3">
+				<label asp-for="Nome" class="form-label fw-semibold"></label>
+				<input asp-for="Nome" class="form-control shadow-sm" placeholder="Ex: Conta Banco do Brasil" />
+				<span asp-validation-for="Nome" class="text-danger"></span>
+			</div>
+
+			<!-- Campo Saldo -->
+			<div class="mb-3">
+				<label asp-for="Saldo" class="form-label fw-semibold"></label>
+				<input asp-for="Saldo" class="form-control shadow-sm" placeholder="Ex: 1200,50" />
+				<span asp-validation-for="Saldo" class="text-danger"></span>
+			</div>
+
+			<!-- Botões -->
+			<div class="d-flex justify-content-between mt-4">
+				<a asp-action="Index" class="btn btn-secondary shadow-sm px-4">Voltar</a>
+				<button type="submit" class="btn btn-success shadow-sm px-4">Salvar</button>
+			</div>
+
+		</form>
+
+	</div>
+</div>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}

@@ -1,0 +1,75 @@
+﻿@model FluxoCaixa.Models.Fluxo
+
+@{
+	ViewData["Title"] = "Nova Movimentação";
+	var alerta = ViewData["Alerta"] as string;
+}
+
+<div class="container mt-4">
+
+	<!-- Título estilizado -->
+	<div class="text-center mb-4">
+		<h1 class="fw-bold text-primary" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.2);">
+			💰 Nova Movimentação
+		</h1>
+		<p class="text-secondary">
+			Registre uma entrada ou saída no fluxo de caixa.
+		</p>
+	</div>
+
+	<!-- Alerta (caso exista) -->
+	@if (!string.IsNullOrEmpty(alerta))
+	{
+		<div class="alert alert-warning shadow-sm text-center fw-semibold mb-4">
+			@alerta
+		</div>
+	}
+
+	<!-- Card do formulário -->
+	<div class="card shadow-lg border-0 p-4"
+		 style="border-radius: 12px; max-width: 650px; margin: auto; background: #f8f9fa;">
+
+		<form asp-action="Create">
+
+			<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+			<!-- Campo Data Movimentacao (hidden) -->
+			<input type="hidden" asp-for="DataMovimentacao" />
+
+			<!-- Conta Financeira -->
+			<div class="mb-3">
+				<label asp-for="ContaFinanceiraId" class="form-label fw-semibold">Conta Financeira</label>
+				<select asp-for="ContaFinanceiraId" class="form-select shadow-sm" asp-items="ViewBag.ContaFinanceiraId">
+					<option value="">Selecione uma conta financeira...</option>
+				</select>
+				<span asp-validation-for="ContaFinanceiraId" class="text-danger"></span>
+			</div>
+
+			<!-- Conta -->
+			<div class="mb-3">
+				<label asp-for="ContaId" class="form-label fw-semibold">Conta</label>
+				<select asp-for="ContaId" class="form-select shadow-sm" asp-items="ViewBag.ContaId">
+					<option value="">Selecione a conta...</option>
+				</select>
+				<span asp-validation-for="ContaId" class="text-danger"></span>
+			</div>
+
+			<!-- Usuário (hidden) -->
+			<input type="hidden" asp-for="UsuarioId" />
+
+			<!-- Botões -->
+			<div class="d-flex justify-content-between mt-4">
+				<a asp-action="Index" class="btn btn-secondary shadow-sm px-4">Voltar</a>
+				<button type="submit" class="btn btn-success shadow-sm px-4">Salvar</button>
+			</div>
+
+		</form>
+
+	</div>
+</div>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}

@@ -1,0 +1,54 @@
+﻿@model FluxoCaixa.Models.Fluxo
+
+@{
+	ViewData["Title"] = "Excluir Movimentação";
+}
+
+<div class="container mt-5" style="max-width: 700px;">
+
+	<div class="text-center mb-4">
+		<h1 class="fw-bold text-danger" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.3);">
+			🗑️ Excluir Movimentação
+		</h1>
+		<p class="text-secondary">
+			Tem certeza que deseja excluir esta movimentação?
+			Esta ação <strong>não poderá ser desfeita</strong>.
+		</p>
+	</div>
+
+	<div class="card shadow-lg border-0 p-4" style="border-radius: 14px; background: #fdfdfd;">
+
+		<h5 class="fw-bold text-primary mb-3">Detalhes da Movimentação</h5>
+
+		<table class="table table-bordered shadow-sm">
+			<tbody>
+				<tr>
+					<th>@Html.DisplayNameFor(model => model.DataMovimentacao)</th>
+					<td>@Html.DisplayFor(model => model.DataMovimentacao)</td>
+				</tr>
+				<tr>
+					<th>@Html.DisplayNameFor(model => model.ContaFinanceira.Nome)</th>
+					<td>@Html.DisplayFor(model => model.ContaFinanceira.Nome)</td>
+				</tr>
+				<tr>
+					<th>@Html.DisplayNameFor(model => model.Conta.Nome)</th>
+					<td>@Html.DisplayFor(model => model.Conta.Nome)</td>
+				</tr>
+				<tr>
+					<th>@Html.DisplayNameFor(model => model.Usuario.Email)</th>
+					<td>@Html.DisplayFor(model => model.Usuario.Email)</td>
+				</tr>
+			</tbody>
+		</table>
+
+		<form asp-action="Delete" class="mt-4">
+			<input type="hidden" asp-for="FluxoId" />
+			<div class="d-flex justify-content-between">
+				<a asp-action="Index" class="btn btn-secondary shadow-sm px-4 py-2">Voltar</a>
+				<button type="submit" class="btn btn-danger shadow-sm px-4 py-2">Confirmar Exclusão</button>
+			</div>
+		</form>
+
+	</div>
+
+</div>

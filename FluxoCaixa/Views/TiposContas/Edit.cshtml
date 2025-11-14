@@ -1,0 +1,63 @@
+﻿@model FluxoCaixa.Models.TipoConta
+
+@{
+	ViewData["Title"] = "Editar Tipo de Conta";
+}
+
+<div class="container mt-4">
+
+	<!-- Título estilizado -->
+	<div class="text-center mb-4">
+		<h1 class="fw-bold text-warning" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.2);">
+			✏️ Editar Tipo de Conta
+		</h1>
+		<p class="text-secondary">
+			Atualize as informações do tipo de conta cadastrada no sistema.
+		</p>
+	</div>
+
+	<!-- Card do formulário -->
+	<div class="card shadow-lg border-0 p-4"
+		 style="border-radius: 12px; max-width: 600px; margin: auto; background: #f8f9fa;">
+
+		<form asp-action="Edit">
+
+			<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+			<input type="hidden" asp-for="TipoContaId" />
+
+			<!-- Nome -->
+			<div class="mb-3">
+				<label asp-for="Nome" class="form-label fw-semibold">Nome</label>
+				<input asp-for="Nome" class="form-control shadow-sm" />
+				<span asp-validation-for="Nome" class="text-danger"></span>
+			</div>
+
+			<!-- Tipo -->
+			<div class="mb-3">
+				<label asp-for="Tipo" class="form-label fw-semibold">Tipo</label>
+				<select asp-for="Tipo" class="form-select shadow-sm">
+					<option value="">Selecione...</option>
+					<option value="P" selected="@(Model.Tipo == "P")">A Pagar</option>
+					<option value="R" selected="@(Model.Tipo == "R")">A Receber</option>
+				</select>
+				<span asp-validation-for="Tipo" class="text-danger"></span>
+			</div>
+
+			<!-- Botões -->
+			<div class="d-flex justify-content-between mt-4">
+				<a asp-action="Index" class="btn btn-secondary shadow-sm px-4">Voltar</a>
+				<button type="submit" class="btn btn-warning shadow-sm px-4">Salvar</button>
+			</div>
+
+		</form>
+
+	</div>
+
+</div>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}

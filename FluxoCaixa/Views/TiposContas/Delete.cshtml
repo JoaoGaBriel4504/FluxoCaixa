@@ -1,0 +1,46 @@
+﻿@model FluxoCaixa.Models.TipoConta
+
+@{
+	ViewData["Title"] = "Excluir Tipo de Conta";
+}
+
+<div class="container mt-5" style="max-width: 600px;">
+
+	<div class="text-center mb-4">
+		<h1 class="fw-bold text-danger" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.3);">
+			🗑️ Excluir Tipo de Conta
+		</h1>
+		<p class="text-secondary">
+			Tem certeza que deseja excluir este tipo de conta?
+			Esta ação <strong>não poderá ser desfeita</strong>.
+		</p>
+	</div>
+
+	<div class="card shadow-lg border-0 p-4" style="border-radius: 14px; background: #fdfdfd;">
+
+		<h5 class="fw-bold text-primary mb-3">Informações do Tipo de Conta</h5>
+
+		<table class="table table-bordered shadow-sm">
+			<tbody>
+				<tr>
+					<th>@Html.DisplayNameFor(model => model.Nome)</th>
+					<td>@Html.DisplayFor(model => model.Nome)</td>
+				</tr>
+				<tr>
+					<th>@Html.DisplayNameFor(model => model.Tipo)</th>
+					<td>@Html.DisplayFor(model => model.Tipo)</td>
+				</tr>
+			</tbody>
+		</table>
+
+		<form asp-action="Delete" class="mt-4">
+			<input type="hidden" asp-for="TipoContaId" />
+			<div class="d-flex justify-content-between">
+				<a asp-action="Index" class="btn btn-secondary shadow-sm px-4 py-2">Voltar</a>
+				<button type="submit" class="btn btn-danger shadow-sm px-4 py-2">Confirmar Exclusão</button>
+			</div>
+		</form>
+
+	</div>
+
+</div>

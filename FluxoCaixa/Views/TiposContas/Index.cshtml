@@ -1,0 +1,64 @@
+﻿@model IEnumerable<FluxoCaixa.Models.TipoConta>
+
+@{
+	ViewData["Title"] = "Tipos de Contas";
+}
+
+<div class="container mt-4">
+
+	<!-- Título estilizado -->
+	<div class="text-center mb-4">
+		<h1 class="fw-bold text-primary" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.2);">
+			📂 Tipos de Contas
+		</h1>
+		<p class="text-secondary">Gerencie categorias e tipos de contas com facilidade.</p>
+	</div>
+
+	<!-- Card container -->
+	<div class="card shadow-lg border-0 p-4 mb-4" style="border-radius: 12px; background: #f8f9fa;">
+
+		<p>
+			<a asp-action="Create" class="btn btn-success shadow-sm">Novo Tipo</a>
+		</p>
+
+		<!-- Campo de busca -->
+		<form asp-action="Index" method="get" class="mb-4">
+			<div class="input-group" style="max-width: 450px;">
+				<input type="text" name="searchString" value="@ViewData["CurrentFilter"]"
+					   class="form-control shadow-sm"
+					   placeholder="Buscar por nome ou tipo..." />
+
+				<button type="submit" class="btn btn-primary shadow-sm">Buscar</button>
+
+				<a asp-action="Index" class="btn btn-secondary shadow-sm">Limpar</a>
+			</div>
+		</form>
+
+		<!-- Tabela (SEM ALTERAR) -->
+		<table class="table table-striped table-bordered shadow-sm">
+			<thead class="table-light">
+				<tr>
+					<th>@Html.DisplayNameFor(model => model.Nome)</th>
+					<th>@Html.DisplayNameFor(model => model.Tipo)</th>
+					<th style="width: 200px;">Ações</th>
+				</tr>
+			</thead>
+			<tbody>
+				@foreach (var item in Model)
+				{
+					<tr>
+						<td>@Html.DisplayFor(modelItem => item.Nome)</td>
+						<td>@Html.DisplayFor(modelItem => item.Tipo)</td>
+						<td>
+							<a asp-action="Edit" asp-route-id="@item.TipoContaId" class="btn btn-sm btn-warning">Editar</a>
+							<a asp-action="Details" asp-route-id="@item.TipoContaId" class="btn btn-sm btn-info">Detalhes</a>
+							<a asp-action="Delete" asp-route-id="@item.TipoContaId" class="btn btn-sm btn-danger">Excluir</a>
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+
+	</div>
+
+</div>

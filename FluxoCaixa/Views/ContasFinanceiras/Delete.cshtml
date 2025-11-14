@@ -1,0 +1,60 @@
+﻿@model FluxoCaixa.Models.ContaFinanceira
+
+@{
+	ViewData["Title"] = "Excluir Conta Financeira";
+}
+
+<div class="container mt-5" style="max-width: 700px;">
+
+	<!-- Título -->
+	<div class="text-center mb-4">
+		<h1 class="fw-bold text-danger" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.3);">
+			🗑️ Excluir Conta Financeira
+		</h1>
+		<p class="text-secondary">
+			Tem certeza de que deseja excluir esta conta financeira?
+			Essa ação <strong>não poderá ser desfeita</strong>.
+		</p>
+	</div>
+
+	<!-- Card -->
+	<div class="card shadow-lg border-0 p-4" style="border-radius: 14px; background: #fdfdfd;">
+
+		<!-- Detalhes -->
+		<h5 class="fw-bold text-primary mb-3">Informações da Conta</h5>
+
+		<table class="table table-bordered shadow-sm">
+			<tbody>
+				<tr>
+					<th style="width: 200px;">@Html.DisplayNameFor(model => model.Nome)</th>
+					<td>@Html.DisplayFor(model => model.Nome)</td>
+				</tr>
+				<tr>
+					<th>@Html.DisplayNameFor(model => model.Saldo)</th>
+					<td>R$ @Html.DisplayFor(model => model.Saldo)</td>
+				</tr>
+			</tbody>
+		</table>
+
+		<!-- Formulário -->
+		<form asp-action="Delete" class="mt-4">
+
+			<input type="hidden" asp-for="ContaFinanceiraId" />
+
+			<div class="d-flex justify-content-between">
+
+				<a asp-action="Index" class="btn btn-secondary shadow-sm px-4 py-2">
+					Voltar
+				</a>
+
+				<button type="submit" class="btn btn-danger shadow-sm px-4 py-2">
+					Confirmar Exclusão
+				</button>
+
+			</div>
+
+		</form>
+
+	</div>
+
+</div>
